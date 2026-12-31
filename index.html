@@ -1,283 +1,187 @@
-<!DOCTYPE html>
-<!-- saved from url=(0084)file:///Users/eado1969163.com/Downloads/135F-world-clock-weather-v6-large-icons.html -->
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>135F World Clock + Weather - Kindle Portrait V6 Large Icons</title>
+<title>135F World Clock + Weather - V8 Bold Dashboard</title>
 <style type="text/css">
-html, body { margin:0; padding:0; background:#fff; color:#111; font-family:Arial, Helvetica, sans-serif; }
-body { padding:20px 24px; }
-.header { border-bottom:3px solid #111; padding-bottom:10px; margin-bottom:12px; }
-.brand { font-size:21px; font-weight:bold; letter-spacing:3px; }
-.subtitle { font-size:12px; letter-spacing:2px; margin-top:4px; }
-.datebar { text-align:right; font-size:14px; font-weight:bold; margin-top:8px; }
-.primary { border:2px solid #111; margin:11px 0; padding:11px 14px 10px 14px; }
-.cityline { overflow:hidden; }
-.city { float:left; font-size:19px; font-weight:bold; letter-spacing:2px; }
-.zone { float:right; font-size:12px; padding-top:4px; }
-.time { clear:both; text-align:center; font-size:92px; line-height:1.05; font-weight:bold; letter-spacing:2px; margin:5px 0 1px 0; }
-.localdate { text-align:center; font-size:14px; font-weight:bold; letter-spacing:1px; }
-.weather { text-align:center; border-top:1px solid #777; margin-top:8px; padding-top:6px; font-size:14px; font-weight:bold; letter-spacing:.3px; }
-.weather-label { font-size:10px; letter-spacing:1.5px; font-weight:normal; margin-right:5px; }
-.weather-icon { width:34px; height:34px; vertical-align:middle; margin-right:8px; stroke-width:2.1; }
-.weather-status { text-align:center; font-size:10px; margin-top:3px; }
-.secondary-title { border-top:3px solid #111; padding-top:10px; margin-top:12px; font-size:13px; font-weight:bold; letter-spacing:2px; }
-.secondary { width:100%; border-collapse:collapse; margin-top:7px; }
-.secondary td { width:50%; border:1px solid #777; padding:9px 6px; text-align:center; }
-.smallcity { font-size:15px; font-weight:bold; letter-spacing:1px; }
-.smallzone { font-size:10px; margin-top:3px; }
-.smalltime { font-size:37px; line-height:1.1; font-weight:bold; margin-top:4px; }
-.smalldate { font-size:10px; margin-top:2px; }
-.smallweather { border-top:1px solid #888; padding-top:5px; margin-top:5px; font-size:11px; font-weight:bold; }
-.smallweather .weather-icon { width:27px; height:27px; vertical-align:middle; margin-right:5px; stroke-width:2.1; }
-.smallstatus { font-size:9px; margin-top:2px; }
-.footer { border-top:2px solid #111; margin-top:12px; padding-top:7px; text-align:center; font-size:11px; letter-spacing:1px; }
-.note { text-align:center; font-size:9px; margin-top:4px; }
-/* Kindle Voyage portrait layout: stack all five cities vertically. */
-@media (max-width:800px) {
-  html, body { width:100%; }
-  body { padding:8px 10px; }
-  .header { padding-bottom:6px; margin-bottom:7px; border-bottom-width:2px; }
-  .brand { font-size:17px; letter-spacing:2px; }
-  .subtitle { font-size:9px; letter-spacing:1px; margin-top:2px; }
-  .datebar { font-size:10px; margin-top:4px; }
-  .primary { margin:7px 0; padding:7px 9px; border-width:2px; }
-  .city { font-size:16px; letter-spacing:1.5px; }
-  .zone { font-size:9px; padding-top:3px; }
-  .time { font-size:66px; line-height:1; margin:3px 0 1px; letter-spacing:1px; }
-  .localdate { font-size:10px; letter-spacing:.5px; }
-  .weather { font-size:11px; margin-top:5px; padding-top:4px; }
-  .weather-label { font-size:9px; }
-  .weather-icon { width:32px; height:32px; vertical-align:middle; margin-right:6px; }
-  .smallweather .weather-icon { width:25px; height:25px; margin-right:4px; }
-  .weather-status { font-size:8px; margin-top:2px; }
-  .secondary-title { font-size:11px; padding-top:6px; margin-top:7px; letter-spacing:1.5px; border-top-width:2px; }
-  .secondary { display:block; width:100%; margin-top:4px; }
-  .secondary tbody { display:block; width:100%; }
-  .secondary tr { display:block; width:100%; }
-  .secondary td, .secondary td[colspan] { display:block; box-sizing:border-box; width:100%; padding:5px 5px; border:1px solid #777; }
-  .smallcity { font-size:13px; letter-spacing:1px; }
-  .smallzone { font-size:8px; margin-top:1px; }
-  .smalltime { font-size:39px; line-height:1; margin-top:2px; }
-  .smalldate { font-size:8px; margin-top:1px; }
-  .smallweather { font-size:9px; padding-top:3px; margin-top:3px; }
-  .smallstatus { font-size:8px; }
-  .footer { margin-top:7px; padding-top:4px; font-size:9px; }
-  .note { font-size:7px; margin-top:3px; }
+html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#fff; color:#111; font-family:Arial, Helvetica, sans-serif; }
+* { box-sizing:border-box; }
+.board { width:100%; height:100%; padding:14px 18px 12px; display:flex; flex-direction:column; overflow:hidden; background:#fff; }
+.header { flex:0 0 68px; display:flex; align-items:center; justify-content:space-between; border-bottom:7px solid #111; padding:0 4px 10px; }
+.brand { font-size:25px; font-weight:900; letter-spacing:3px; }
+.subtitle { font-size:11px; font-weight:bold; letter-spacing:2px; margin-top:4px; }
+.datebar { text-align:right; font-size:15px; font-weight:900; letter-spacing:.5px; }
+.sectionbar { flex:0 0 35px; display:flex; align-items:center; justify-content:space-between; background:#111; color:#fff; padding:0 12px; margin-top:10px; font-size:14px; font-weight:900; letter-spacing:2px; }
+.sectionbar .right { font-size:10px; letter-spacing:1px; font-weight:bold; }
+.city-grid { flex:1 1 auto; min-height:0; display:grid; grid-template-columns:repeat(5, 1fr); gap:9px; padding:10px 0 9px; }
+.city-card { min-width:0; min-height:0; border:3px solid #111; display:flex; flex-direction:column; background:#fff; }
+.city-head { flex:0 0 48px; background:#111; color:#fff; padding:6px 7px 5px; text-align:center; display:flex; flex-direction:column; justify-content:center; }
+.city-name { font-size:17px; line-height:1.05; font-weight:900; letter-spacing:1.3px; white-space:nowrap; }
+.city-zone { font-size:9px; font-weight:bold; letter-spacing:.6px; margin-top:4px; }
+.clock-panel { flex:0 0 130px; background:#222; color:#fff; margin:7px 7px 0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.clock-time { font-size:clamp(36px, 5.3vw, 68px); line-height:1; font-weight:900; letter-spacing:1px; white-space:nowrap; }
+.clock-label { font-size:9px; font-weight:bold; letter-spacing:1px; margin-top:7px; color:#eee; }
+.city-date { flex:0 0 40px; display:flex; align-items:center; justify-content:center; text-align:center; padding:3px 5px; font-size:10px; line-height:1.2; font-weight:bold; }
+.heavy-rule { flex:0 0 5px; background:#111; margin:0 7px; }
+.weather-area { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:7px 5px 8px; }
+.weather-icon { width:54px; height:54px; flex:0 0 54px; stroke-width:2.8; margin-bottom:5px; }
+.weather-temp { font-size:21px; line-height:1.1; font-weight:900; white-space:nowrap; }
+.weather-cond { font-size:11px; line-height:1.2; font-weight:900; letter-spacing:.7px; margin-top:5px; }
+.weather-range { font-size:11px; font-weight:bold; margin-top:5px; }
+.weather-extra { font-size:9px; font-weight:bold; margin-top:6px; letter-spacing:.3px; }
+.footer { flex:0 0 37px; display:flex; align-items:center; justify-content:space-between; background:#111; color:#fff; padding:0 12px; font-size:10px; font-weight:bold; letter-spacing:1.1px; }
+/* The Kindle browser reports portrait dimensions even when the device is turned.
+   Rotate the complete dashboard clockwise for a physical landscape installation. */
+@media (orientation: portrait) {
+  .board { position:fixed; top:0; left:0; width:100vh; height:100vw; transform-origin:top left; transform:rotate(-90deg) translateX(-100%); padding:12px 16px 10px; }
+}
+@media (max-height:520px) {
+  .board { padding-top:8px; padding-bottom:7px; }
+  .header { flex-basis:54px; border-bottom-width:6px; }
+  .brand { font-size:21px; }
+  .datebar { font-size:12px; }
+  .sectionbar { flex-basis:29px; margin-top:7px; font-size:12px; }
+  .city-grid { gap:6px; padding-top:7px; padding-bottom:7px; }
+  .city-card { border-width:2px; }
+  .city-head { flex-basis:40px; }
+  .city-name { font-size:14px; }
+  .city-zone { font-size:8px; }
+  .clock-panel { flex-basis:105px; margin:5px 5px 0; }
+  .clock-time { font-size:clamp(32px, 4.9vw, 58px); }
+  .city-date { flex-basis:34px; font-size:9px; }
+  .heavy-rule { flex-basis:4px; margin:0 5px; }
+  .weather-icon { width:43px; height:43px; flex-basis:43px; }
+  .weather-temp { font-size:18px; }
+  .weather-cond, .weather-range { font-size:9px; }
+  .weather-extra { font-size:8px; }
+  .footer { flex-basis:29px; font-size:8px; }
 }
 </style>
 </head>
 <body>
-<div class="header">
-  <div class="brand">135F<span style="font-weight:normal">™</span></div>
-  <div class="subtitle">GLOBAL TIME  /  RIGHT TEMP, RIGHT TIME</div>
-  <div class="datebar" id="referenceDate">HONG KONG / THURSDAY / DEC 31, 2026</div>
+<div class="board">
+  <div class="header">
+    <div>
+      <div class="brand">135F<span style="font-weight:normal">&#8482;</span></div>
+      <div class="subtitle">GLOBAL TIME  /  RIGHT TEMP, RIGHT TIME</div>
+    </div>
+    <div class="datebar" id="referenceDate">WORLD TIME</div>
+  </div>
+  <div class="sectionbar"><span>WORLD CLOCK</span><span class="right">5 CITIES  /  LIVE LOCAL TIME</span></div>
+  <div class="city-grid">
+    <div class="city-card">
+      <div class="city-head"><div class="city-name">SEATTLE</div><div class="city-zone">USA / PACIFIC</div></div>
+      <div class="clock-panel"><div class="clock-time" id="seattleTime">--:--</div><div class="clock-label">LOCAL TIME</div></div>
+      <div class="city-date" id="seattleDate">LOADING...</div><div class="heavy-rule"></div>
+      <div class="weather-area"><div id="seattleWeatherIcon"></div><div class="weather-temp" id="seattleTemp">-- C / -- F</div><div class="weather-cond" id="seattleCondition">WEATHER LOADING</div><div class="weather-range" id="seattleRange">H -- / L --</div><div class="weather-extra" id="seattleExtra">HUMIDITY --%</div></div>
+    </div>
+    <div class="city-card">
+      <div class="city-head"><div class="city-name">HONG KONG</div><div class="city-zone">CHINA / HKT</div></div>
+      <div class="clock-panel"><div class="clock-time" id="hongkongTime">--:--</div><div class="clock-label">LOCAL TIME</div></div>
+      <div class="city-date" id="hongkongDate">LOADING...</div><div class="heavy-rule"></div>
+      <div class="weather-area"><div id="hongkongWeatherIcon"></div><div class="weather-temp" id="hongkongTemp">-- C / -- F</div><div class="weather-cond" id="hongkongCondition">WEATHER LOADING</div><div class="weather-range" id="hongkongRange">H -- / L --</div><div class="weather-extra" id="hongkongExtra">HUMIDITY --%</div></div>
+    </div>
+    <div class="city-card">
+      <div class="city-head"><div class="city-name">NEW YORK</div><div class="city-zone">USA / EASTERN</div></div>
+      <div class="clock-panel"><div class="clock-time" id="newyorkTime">--:--</div><div class="clock-label">LOCAL TIME</div></div>
+      <div class="city-date" id="newyorkDate">LOADING...</div><div class="heavy-rule"></div>
+      <div class="weather-area"><div id="newyorkWeatherIcon"></div><div class="weather-temp" id="newyorkTemp">-- C / -- F</div><div class="weather-cond" id="newyorkCondition">WEATHER LOADING</div><div class="weather-range" id="newyorkRange">H -- / L --</div><div class="weather-extra" id="newyorkExtra">LOCAL WEATHER</div></div>
+    </div>
+    <div class="city-card">
+      <div class="city-head"><div class="city-name">LONDON</div><div class="city-zone">UNITED KINGDOM</div></div>
+      <div class="clock-panel"><div class="clock-time" id="londonTime">--:--</div><div class="clock-label">LOCAL TIME</div></div>
+      <div class="city-date" id="londonDate">LOADING...</div><div class="heavy-rule"></div>
+      <div class="weather-area"><div id="londonWeatherIcon"></div><div class="weather-temp" id="londonTemp">-- C / -- F</div><div class="weather-cond" id="londonCondition">WEATHER LOADING</div><div class="weather-range" id="londonRange">H -- / L --</div><div class="weather-extra" id="londonExtra">LOCAL WEATHER</div></div>
+    </div>
+    <div class="city-card">
+      <div class="city-head"><div class="city-name">DUBAI</div><div class="city-zone">UAE / GST</div></div>
+      <div class="clock-panel"><div class="clock-time" id="dubaiTime">--:--</div><div class="clock-label">LOCAL TIME</div></div>
+      <div class="city-date" id="dubaiDate">LOADING...</div><div class="heavy-rule"></div>
+      <div class="weather-area"><div id="dubaiWeatherIcon"></div><div class="weather-temp" id="dubaiTemp">-- C / -- F</div><div class="weather-cond" id="dubaiCondition">WEATHER LOADING</div><div class="weather-range" id="dubaiRange">H -- / L --</div><div class="weather-extra" id="dubaiExtra">LOCAL WEATHER</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>135F  |  WORLD CLOCK &amp; WEATHER</span><span>LANDSCAPE DASHBOARD  |  CLOCK 1 MIN  |  WEATHER 30 MIN</span></div>
 </div>
-
-<div class="primary">
-  <div class="cityline"><span class="city">SEATTLE</span><span class="zone">USA / PACIFIC</span></div>
-  <div class="time" id="seattleTime">19:52</div>
-  <div class="localdate" id="seattleDate">WEDNESDAY / DEC 30, 2026</div>
-  <div class="weather" id="seattleWeather"><svg class="weather-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3 M12 19v3 M2 12h3 M19 12h3 M4.9 4.9l2.2 2.2 M16.9 16.9l2.2 2.2 M19.1 4.9l-2.2 2.2 M7.1 16.9l-2.2 2.2"></path></svg>  6 C / 43 F  |  MOSTLY CLEAR <span style="font-weight:normal">H 9 / L 3 C</span></div>
-  <div class="weather-status" id="seattleWeatherStatus">HUMIDITY 76%  |  OPEN-METEO</div>
-</div>
-
-<div class="primary">
-  <div class="cityline"><span class="city">HONG KONG</span><span class="zone">CHINA / HKT</span></div>
-  <div class="time" id="hongkongTime">11:52</div>
-  <div class="localdate" id="hongkongDate">THURSDAY / DEC 31, 2026</div>
-  <div class="weather" id="hongkongWeather"><svg class="weather-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14h13a4 4 0 0 0 .4-8A6.5 6.5 0 0 0 6 5.5 4.5 4.5 0 0 0 5 14z M8 17l-1 3 M13 17l-1 3 M18 17l-1 3"></path></svg>  23 C / 73 F  |  DRIZZLE <span style="font-weight:normal">H 23 / L 17 C</span></div>
-  <div class="weather-status" id="hongkongWeatherStatus">HUMIDITY 82%  |  OPEN-METEO</div>
-</div>
-
-<div class="secondary-title">OTHER CITIES / LOCAL WEATHER</div>
-<table class="secondary" cellpadding="0" cellspacing="0">
-<tbody><tr>
-  <td>
-    <div class="smallcity">NEW YORK</div>
-    <div class="smallzone">USA / EASTERN</div>
-    <div class="smalltime" id="newyorkTime">22:52</div>
-    <div class="smalldate" id="newyorkDate">WEDNESDAY / DEC 30, 2026</div>
-    <div class="smallweather" id="newyorkWeather"><svg class="weather-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3 M12 19v3 M2 12h3 M19 12h3 M4.9 4.9l2.2 2.2 M16.9 16.9l2.2 2.2 M19.1 4.9l-2.2 2.2 M7.1 16.9l-2.2 2.2"></path></svg>  0C / 32F  CLEAR  H 7 / L 0 C</div>
-  </td>
-  <td>
-    <div class="smallcity">LONDON</div>
-    <div class="smallzone">UNITED KINGDOM</div>
-    <div class="smalltime" id="londonTime">03:52</div>
-    <div class="smalldate" id="londonDate">THURSDAY / DEC 31, 2026</div>
-    <div class="smallweather" id="londonWeather"><svg class="weather-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3 M12 19v3 M2 12h3 M19 12h3 M4.9 4.9l2.2 2.2 M16.9 16.9l2.2 2.2 M19.1 4.9l-2.2 2.2 M7.1 16.9l-2.2 2.2"></path></svg>  5C / 41F  MOSTLY CLEAR  H 8 / L 4 C</div>
-  </td>
-</tr>
-<tr>
-  <td colspan="2">
-    <div class="smallcity">DUBAI</div>
-    <div class="smallzone">UNITED ARAB EMIRATES / GST</div>
-    <div class="smalltime" id="dubaiTime">07:52</div>
-    <div class="smalldate" id="dubaiDate">THURSDAY / DEC 31, 2026</div>
-    <div class="smallweather" id="dubaiWeather"><svg class="weather-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3 M12 19v3 M2 12h3 M19 12h3 M4.9 4.9l2.2 2.2 M16.9 16.9l2.2 2.2 M19.1 4.9l-2.2 2.2 M7.1 16.9l-2.2 2.2"></path></svg>  20C / 68F  CLEAR  H 25 / L 20 C</div>
-  </td>
-</tr>
-</tbody></table>
-
-<div class="footer">135F  |  WORLD CLOCK &amp; WEATHER</div>
-<div class="note">KINDLE PORTRAIT  |  CLOCK: 1 MIN  |  WEATHER: 30 MIN</div>
-
 <script type="text/javascript">
 (function () {
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
-  function nthSunday(year, month, nth) {
-    var first = new Date(Date.UTC(year, month, 1));
-    return 1 + ((7 - first.getUTCDay()) % 7) + (nth - 1) * 7;
-  }
-  function lastSunday(year, month) {
-    var last = new Date(Date.UTC(year, month + 1, 0));
-    return last.getUTCDate() - last.getUTCDay();
-  }
+  function nthSunday(year, month, nth) { var first = new Date(Date.UTC(year, month, 1)); return 1 + ((7 - first.getUTCDay()) % 7) + (nth - 1) * 7; }
+  function lastSunday(year, month) { var last = new Date(Date.UTC(year, month + 1, 0)); return last.getUTCDate() - last.getUTCDay(); }
   function offsetFor(zone, utcMs) {
-    var y = new Date(utcMs).getUTCFullYear();
-    var start, end;
-    if (zone === "Seattle") {
-      start = Date.UTC(y, 2, nthSunday(y, 2, 2), 10, 0, 0);
-      end = Date.UTC(y, 10, nthSunday(y, 10, 1), 9, 0, 0);
-      return (utcMs >= start && utcMs < end) ? -420 : -480;
-    }
-    if (zone === "NewYork") {
-      start = Date.UTC(y, 2, nthSunday(y, 2, 2), 7, 0, 0);
-      end = Date.UTC(y, 10, nthSunday(y, 10, 1), 6, 0, 0);
-      return (utcMs >= start && utcMs < end) ? -240 : -300;
-    }
-    if (zone === "London") {
-      start = Date.UTC(y, 2, lastSunday(y, 2), 1, 0, 0);
-      end = Date.UTC(y, 9, lastSunday(y, 9), 1, 0, 0);
-      return (utcMs >= start && utcMs < end) ? 60 : 0;
-    }
-    if (zone === "Dubai") { return 240; }
+    var y = new Date(utcMs).getUTCFullYear(), start, end;
+    if (zone === "Seattle") { start = Date.UTC(y, 2, nthSunday(y, 2, 2), 10); end = Date.UTC(y, 10, nthSunday(y, 10, 1), 9); return (utcMs >= start && utcMs < end) ? -420 : -480; }
+    if (zone === "NewYork") { start = Date.UTC(y, 2, nthSunday(y, 2, 2), 7); end = Date.UTC(y, 10, nthSunday(y, 10, 1), 6); return (utcMs >= start && utcMs < end) ? -240 : -300; }
+    if (zone === "London") { start = Date.UTC(y, 2, lastSunday(y, 2), 1); end = Date.UTC(y, 9, lastSunday(y, 9), 1); return (utcMs >= start && utcMs < end) ? 60 : 0; }
+    if (zone === "Dubai") return 240;
     return 480;
   }
   function parts(zone, utcMs) {
-    var offset = offsetFor(zone, utcMs);
-    var d = new Date(utcMs + offset * 60000);
-    var days = ["SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"];
-    var months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
-    return {
-      time: pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()),
-      date: days[d.getUTCDay()] + " / " + months[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear()
-    };
+    var d = new Date(utcMs + offsetFor(zone, utcMs) * 60000);
+    var days = ["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"];
+    var months = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+    return { time:pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()), date:days[d.getUTCDay()] + " / " + months[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear() };
   }
-  function put(id, value) {
-    var el = document.getElementById(id);
-    if (el) { el.innerHTML = value; }
-  }
+  function put(id, value) { var el = document.getElementById(id); if (el) el.innerHTML = value; }
   function updateClock() {
     var now = new Date().getTime();
-    var s = parts("Seattle", now);
-    var h = parts("HongKong", now);
-    var n = parts("NewYork", now);
-    var l = parts("London", now);
-    var d = parts("Dubai", now);
-    put("seattleTime", s.time); put("seattleDate", s.date);
-    put("hongkongTime", h.time); put("hongkongDate", h.date);
-    put("newyorkTime", n.time); put("newyorkDate", n.date);
-    put("londonTime", l.time); put("londonDate", l.date);
-    put("dubaiTime", d.time); put("dubaiDate", d.date);
-    put("referenceDate", "HONG KONG / " + h.date);
+    var keys = [{k:"seattle",z:"Seattle"},{k:"hongkong",z:"HongKong"},{k:"newyork",z:"NewYork"},{k:"london",z:"London"},{k:"dubai",z:"Dubai"}];
+    var i, p;
+    for (i = 0; i < keys.length; i++) { p = parts(keys[i].z, now); put(keys[i].k + "Time", p.time); put(keys[i].k + "Date", p.date); }
+    p = parts("HongKong", now); put("referenceDate", "HONG KONG  /  " + p.date);
   }
-
   var cities = [
-    { key:"seattle", lat:47.6062, lon:-122.3321 },
-    { key:"hongkong", lat:22.3193, lon:114.1694 },
-    { key:"newyork", lat:40.7128, lon:-74.0060 },
-    { key:"london", lat:51.5072, lon:-0.1276 },
-    { key:"dubai", lat:25.2048, lon:55.2708 }
+    {key:"seattle",lat:47.6062,lon:-122.3321,zone:"Seattle"},
+    {key:"hongkong",lat:22.3193,lon:114.1694,zone:"HongKong"},
+    {key:"newyork",lat:40.7128,lon:-74.0060,zone:"NewYork"},
+    {key:"london",lat:51.5072,lon:-0.1276,zone:"London"},
+    {key:"dubai",lat:25.2048,lon:55.2708,zone:"Dubai"}
   ];
   function weatherText(code) {
-    if (code === 0) return "CLEAR";
-    if (code === 1) return "MOSTLY CLEAR";
-    if (code === 2) return "PARTLY CLOUDY";
-    if (code === 3) return "CLOUDY";
-    if (code === 45 || code === 48) return "FOG";
-    if (code >= 51 && code <= 57) return "DRIZZLE";
-    if (code >= 61 && code <= 67) return "RAIN";
-    if (code >= 71 && code <= 77) return "SNOW";
-    if (code >= 80 && code <= 82) return "RAIN SHOWERS";
-    if (code >= 85 && code <= 86) return "SNOW SHOWERS";
-    if (code >= 95) return "THUNDERSTORM";
-    return "WEATHER";
+    if (code === 0) return "CLEAR"; if (code === 1) return "MOSTLY CLEAR"; if (code === 2) return "PARTLY CLOUDY"; if (code === 3) return "CLOUDY";
+    if (code === 45 || code === 48) return "FOG"; if (code >= 51 && code <= 57) return "DRIZZLE"; if (code >= 61 && code <= 67) return "RAIN";
+    if (code >= 71 && code <= 77) return "SNOW"; if (code >= 80 && code <= 82) return "RAIN SHOWERS"; if (code >= 85 && code <= 86) return "SNOW SHOWERS"; if (code >= 95) return "THUNDERSTORM"; return "WEATHER";
   }
-  /* Inline monochrome SVG weather icons: no external fonts or image downloads. */
   function weatherMark(code) {
     var drawing;
-    if (code === 0 || code === 1) {
-      drawing = '<circle cx="12" cy="12" r="4"/><path d="M12 2v3 M12 19v3 M2 12h3 M19 12h3 M4.9 4.9l2.2 2.2 M16.9 16.9l2.2 2.2 M19.1 4.9l-2.2 2.2 M7.1 16.9l-2.2 2.2"/>';
-    } else if (code === 2 || code === 3) {
-      drawing = '<path d="M5 18h13a4 4 0 0 0 .4-8A6.5 6.5 0 0 0 6 9.5 4.5 4.5 0 0 0 5 18z"/>';
-    } else if (code === 45 || code === 48) {
-      drawing = '<path d="M5 14h13a4 4 0 0 0 .4-8A6.5 6.5 0 0 0 6 5.5 4.5 4.5 0 0 0 5 14z M3 18h18 M5 21h14"/>';
-    } else if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) {
-      drawing = '<path d="M5 14h13a4 4 0 0 0 .4-8A6.5 6.5 0 0 0 6 5.5 4.5 4.5 0 0 0 5 14z M8 17l-1 3 M13 17l-1 3 M18 17l-1 3"/>';
-    } else if ((code >= 71 && code <= 77) || (code >= 85 && code <= 86)) {
-      drawing = '<path d="M5 13h13a4 4 0 0 0 .4-8A6.5 6.5 0 0 0 6 4.5 4.5 4.5 0 0 0 5 13z M8 17v5 M5.5 19.5h5 M6.2 17.7l3.6 3.6 M9.8 17.7l-3.6 3.6 M17 17v5 M14.5 19.5h5 M15.2 17.7l3.6 3.6 M18.8 17.7l-3.6 3.6"/>';
-    } else if (code >= 95) {
-      drawing = '<path d="M5 13h13a4 4 0 0 0 .4-8A6.5 6.5 0 0 0 6 4.5 4.5 4.5 0 0 0 5 13z M13 13l-4 6h3l-1 4 5-7h-3l2-3z"/>';
-    } else {
-      drawing = '<circle cx="12" cy="12" r="8"/><path d="M12 7v6 M12 17h.01"/>';
-    }
-    return '<svg class="weather-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + drawing + '</svg>';
+    if (code === 0 || code === 1) drawing = '<circle cx="12" cy="12" r="4"/><path d="M12 1.5v4 M12 18.5v4 M1.5 12h4 M18.5 12h4 M4.2 4.2l2.8 2.8 M17 17l2.8 2.8 M19.8 4.2L17 7 M7 17l-2.8 2.8"/>';
+    else if (code === 2 || code === 3) drawing = '<path d="M4 18h15a4.5 4.5 0 0 0 .3-9A7 7 0 0 0 6 8a5 5 0 0 0-2 10z"/>';
+    else if (code === 45 || code === 48) drawing = '<path d="M4 13h15a4.5 4.5 0 0 0 .3-9A7 7 0 0 0 6 3a5 5 0 0 0-2 10z M2 18h20 M5 22h14"/>';
+    else if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) drawing = '<path d="M4 14h15a4.5 4.5 0 0 0 .3-9A7 7 0 0 0 6 4a5 5 0 0 0-2 10z M7 18l-1 4 M13 18l-1 4 M19 18l-1 4"/>';
+    else if ((code >= 71 && code <= 77) || (code >= 85 && code <= 86)) drawing = '<path d="M4 13h15a4.5 4.5 0 0 0 .3-9A7 7 0 0 0 6 3a5 5 0 0 0-2 10z M8 17v6 M5 20h6 M5.8 17.8l4.4 4.4 M10.2 17.8l-4.4 4.4 M18 17v6 M15 20h6 M15.8 17.8l4.4 4.4 M20.2 17.8l-4.4 4.4"/>';
+    else if (code >= 95) drawing = '<path d="M4 13h15a4.5 4.5 0 0 0 .3-9A7 7 0 0 0 6 3a5 5 0 0 0-2 10z M14 13l-5 7h4l-1 4 6-8h-4l2-3z"/>';
+    else drawing = '<circle cx="12" cy="12" r="9"/><path d="M12 6v7 M12 17h.01"/>';
+    return '<svg class="weather-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">' + drawing + '</svg>';
   }
   function toF(c) { return Math.round(c * 9 / 5 + 32); }
+  function unavailable(city) { put(city.key + "WeatherIcon", "<div class='weather-extra'>NO DATA</div>"); put(city.key + "Temp", "-- C / -- F"); put(city.key + "Condition", "WEATHER UNAVAILABLE"); put(city.key + "Range", "CHECK WI-FI"); put(city.key + "Extra", "RELOAD LATER"); }
   function loadWeather(city) {
-    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + city.lat +
-      "&longitude=" + city.lon +
-      "&current=temperature_2m,relative_humidity_2m,weather_code" +
-      "&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto";
-    var xhr = new XMLHttpRequest();
-    xhr.open("GET", url, true);
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + city.lat + "&longitude=" + city.lon + "&current=temperature_2m,relative_humidity_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto";
+    var xhr = new XMLHttpRequest(); xhr.open("GET", url, true);
     xhr.onreadystatechange = function () {
       if (xhr.readyState === 4) {
         if (xhr.status >= 200 && xhr.status < 300) {
           try {
-            var data = JSON.parse(xhr.responseText);
-            var temp = Math.round(data.current.temperature_2m);
-            var high = Math.round(data.daily.temperature_2m_max[0]);
-            var low = Math.round(data.daily.temperature_2m_min[0]);
-            var condition = weatherText(data.current.weather_code);
-            var main = weatherMark(data.current.weather_code) + "  " + temp + " C / " + toF(temp) + " F  |  " + condition;
-            var range = "H " + high + " / L " + low + " C";
-            var small = weatherMark(data.current.weather_code) + "  " + temp + "C / " + toF(temp) + "F  " + condition + "  " + range;
-            put(city.key + "Weather", main + " <span style=\"font-weight:normal\">" + range + "</span>");
-            put(city.key + "WeatherStatus", "HUMIDITY " + data.current.relative_humidity_2m + "%  |  OPEN-METEO");
-            if (city.key !== "seattle" && city.key !== "hongkong") {
-              put(city.key + "Weather", small);
-            }
-          } catch (e) {
-            weatherUnavailable(city);
-          }
-        } else {
-          weatherUnavailable(city);
-        }
+            var data = JSON.parse(xhr.responseText), temp = Math.round(data.current.temperature_2m), high = Math.round(data.daily.temperature_2m_max[0]), low = Math.round(data.daily.temperature_2m_min[0]);
+            put(city.key + "WeatherIcon", weatherMark(data.current.weather_code));
+            put(city.key + "Temp", temp + " C  /  " + toF(temp) + " F");
+            put(city.key + "Condition", weatherText(data.current.weather_code));
+            put(city.key + "Range", "HIGH " + high + " C  /  LOW " + low + " C");
+            put(city.key + "Extra", city.key === "seattle" || city.key === "hongkong" ? "HUMIDITY " + data.current.relative_humidity_2m + "%" : "LIVE LOCAL WEATHER");
+          } catch (e) { unavailable(city); }
+        } else unavailable(city);
       }
     };
-    xhr.onerror = function () { weatherUnavailable(city); };
-    xhr.send(null);
+    xhr.onerror = function () { unavailable(city); }; xhr.send(null);
   }
-  function weatherUnavailable(city) {
-    put(city.key + "Weather", "WEATHER UNAVAILABLE");
-    put(city.key + "WeatherStatus", "CHECK WI-FI / RELOAD LATER");
-  }
-  function updateWeather() {
-    var i;
-    for (i = 0; i < cities.length; i++) { loadWeather(cities[i]); }
-  }
-
-  updateClock();
-  updateWeather();
+  function updateWeather() { var i; for (i = 0; i < cities.length; i++) loadWeather(cities[i]); }
+  updateClock(); updateWeather();
   window.setInterval(updateClock, 60000);
   window.setInterval(updateWeather, 1800000);
 }());
 </script>
-
-
-</body></html>
+</body>
+</html>
