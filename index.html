@@ -1,112 +1,8 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
-<title>135F World Clock + Weather - V8 Bold Dashboard</title>
-<style type="text/css">
-html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#fff; color:#111; font-family:Arial, Helvetica, sans-serif; }
-* { box-sizing:border-box; }
-.board { width:100%; height:100%; padding:14px 18px 12px; display:flex; flex-direction:column; overflow:hidden; background:#fff; }
-.header { flex:0 0 68px; display:flex; align-items:center; justify-content:space-between; border-bottom:7px solid #111; padding:0 4px 10px; }
-.brand { font-size:25px; font-weight:900; letter-spacing:3px; }
-.subtitle { font-size:11px; font-weight:bold; letter-spacing:2px; margin-top:4px; }
-.datebar { text-align:right; font-size:15px; font-weight:900; letter-spacing:.5px; }
-.sectionbar { flex:0 0 35px; display:flex; align-items:center; justify-content:space-between; background:#111; color:#fff; padding:0 12px; margin-top:10px; font-size:14px; font-weight:900; letter-spacing:2px; }
-.sectionbar .right { font-size:10px; letter-spacing:1px; font-weight:bold; }
-.city-grid { flex:1 1 auto; min-height:0; display:grid; grid-template-columns:repeat(5, 1fr); gap:9px; padding:10px 0 9px; }
-.city-card { min-width:0; min-height:0; border:3px solid #111; display:flex; flex-direction:column; background:#fff; }
-.city-head { flex:0 0 48px; background:#111; color:#fff; padding:6px 7px 5px; text-align:center; display:flex; flex-direction:column; justify-content:center; }
-.city-name { font-size:17px; line-height:1.05; font-weight:900; letter-spacing:1.3px; white-space:nowrap; }
-.city-zone { font-size:9px; font-weight:bold; letter-spacing:.6px; margin-top:4px; }
-.clock-panel { flex:0 0 130px; background:#222; color:#fff; margin:7px 7px 0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
-.clock-time { font-size:clamp(36px, 5.3vw, 68px); line-height:1; font-weight:900; letter-spacing:1px; white-space:nowrap; }
-.clock-label { font-size:9px; font-weight:bold; letter-spacing:1px; margin-top:7px; color:#eee; }
-.city-date { flex:0 0 40px; display:flex; align-items:center; justify-content:center; text-align:center; padding:3px 5px; font-size:10px; line-height:1.2; font-weight:bold; }
-.heavy-rule { flex:0 0 5px; background:#111; margin:0 7px; }
-.weather-area { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:7px 5px 8px; }
-.weather-icon { width:54px; height:54px; flex:0 0 54px; stroke-width:2.8; margin-bottom:5px; }
-.weather-temp { font-size:21px; line-height:1.1; font-weight:900; white-space:nowrap; }
-.weather-cond { font-size:11px; line-height:1.2; font-weight:900; letter-spacing:.7px; margin-top:5px; }
-.weather-range { font-size:11px; font-weight:bold; margin-top:5px; }
-.weather-extra { font-size:9px; font-weight:bold; margin-top:6px; letter-spacing:.3px; }
-.footer { flex:0 0 37px; display:flex; align-items:center; justify-content:space-between; background:#111; color:#fff; padding:0 12px; font-size:10px; font-weight:bold; letter-spacing:1.1px; }
-/* The Kindle browser reports portrait dimensions even when the device is turned.
-   Rotate the complete dashboard clockwise for a physical landscape installation. */
-@media (orientation: portrait) {
-  .board { position:fixed; top:0; left:0; width:100vh; height:100vw; transform-origin:top left; transform:rotate(-90deg) translateX(-100%); padding:12px 16px 10px; }
-}
-@media (max-height:520px) {
-  .board { padding-top:8px; padding-bottom:7px; }
-  .header { flex-basis:54px; border-bottom-width:6px; }
-  .brand { font-size:21px; }
-  .datebar { font-size:12px; }
-  .sectionbar { flex-basis:29px; margin-top:7px; font-size:12px; }
-  .city-grid { gap:6px; padding-top:7px; padding-bottom:7px; }
-  .city-card { border-width:2px; }
-  .city-head { flex-basis:40px; }
-  .city-name { font-size:14px; }
-  .city-zone { font-size:8px; }
-  .clock-panel { flex-basis:105px; margin:5px 5px 0; }
-  .clock-time { font-size:clamp(32px, 4.9vw, 58px); }
-  .city-date { flex-basis:34px; font-size:9px; }
-  .heavy-rule { flex-basis:4px; margin:0 5px; }
-  .weather-icon { width:43px; height:43px; flex-basis:43px; }
-  .weather-temp { font-size:18px; }
-  .weather-cond, .weather-range { font-size:9px; }
-  .weather-extra { font-size:8px; }
-  .footer { flex-basis:29px; font-size:8px; }
-}
-</style>
-</head>
-<body>
-<div class="board">
-  <div class="header">
-    <div>
-      <div class="brand">135F<span style="font-weight:normal">&#8482;</span></div>
-      <div class="subtitle">GLOBAL TIME  /  RIGHT TEMP, RIGHT TIME</div>
-    </div>
-    <div class="datebar" id="referenceDate">WORLD TIME</div>
-  </div>
-  <div class="sectionbar"><span>WORLD CLOCK</span><span class="right">5 CITIES  /  LIVE LOCAL TIME</span></div>
-  <div class="city-grid">
-    <div class="city-card">
-      <div class="city-head"><div class="city-name">SEATTLE</div><div class="city-zone">USA / PACIFIC</div></div>
-      <div class="clock-panel"><div class="clock-time" id="seattleTime">--:--</div><div class="clock-label">LOCAL TIME</div></div>
-      <div class="city-date" id="seattleDate">LOADING...</div><div class="heavy-rule"></div>
-      <div class="weather-area"><div id="seattleWeatherIcon"></div><div class="weather-temp" id="seattleTemp">-- C / -- F</div><div class="weather-cond" id="seattleCondition">WEATHER LOADING</div><div class="weather-range" id="seattleRange">H -- / L --</div><div class="weather-extra" id="seattleExtra">HUMIDITY --%</div></div>
-    </div>
-    <div class="city-card">
-      <div class="city-head"><div class="city-name">HONG KONG</div><div class="city-zone">CHINA / HKT</div></div>
-      <div class="clock-panel"><div class="clock-time" id="hongkongTime">--:--</div><div class="clock-label">LOCAL TIME</div></div>
-      <div class="city-date" id="hongkongDate">LOADING...</div><div class="heavy-rule"></div>
-      <div class="weather-area"><div id="hongkongWeatherIcon"></div><div class="weather-temp" id="hongkongTemp">-- C / -- F</div><div class="weather-cond" id="hongkongCondition">WEATHER LOADING</div><div class="weather-range" id="hongkongRange">H -- / L --</div><div class="weather-extra" id="hongkongExtra">HUMIDITY --%</div></div>
-    </div>
-    <div class="city-card">
-      <div class="city-head"><div class="city-name">NEW YORK</div><div class="city-zone">USA / EASTERN</div></div>
-      <div class="clock-panel"><div class="clock-time" id="newyorkTime">--:--</div><div class="clock-label">LOCAL TIME</div></div>
-      <div class="city-date" id="newyorkDate">LOADING...</div><div class="heavy-rule"></div>
-      <div class="weather-area"><div id="newyorkWeatherIcon"></div><div class="weather-temp" id="newyorkTemp">-- C / -- F</div><div class="weather-cond" id="newyorkCondition">WEATHER LOADING</div><div class="weather-range" id="newyorkRange">H -- / L --</div><div class="weather-extra" id="newyorkExtra">LOCAL WEATHER</div></div>
-    </div>
-    <div class="city-card">
-      <div class="city-head"><div class="city-name">LONDON</div><div class="city-zone">UNITED KINGDOM</div></div>
-      <div class="clock-panel"><div class="clock-time" id="londonTime">--:--</div><div class="clock-label">LOCAL TIME</div></div>
-      <div class="city-date" id="londonDate">LOADING...</div><div class="heavy-rule"></div>
-      <div class="weather-area"><div id="londonWeatherIcon"></div><div class="weather-temp" id="londonTemp">-- C / -- F</div><div class="weather-cond" id="londonCondition">WEATHER LOADING</div><div class="weather-range" id="londonRange">H -- / L --</div><div class="weather-extra" id="londonExtra">LOCAL WEATHER</div></div>
-    </div>
-    <div class="city-card">
-      <div class="city-head"><div class="city-name">DUBAI</div><div class="city-zone">UAE / GST</div></div>
-      <div class="clock-panel"><div class="clock-time" id="dubaiTime">--:--</div><div class="clock-label">LOCAL TIME</div></div>
-      <div class="city-date" id="dubaiDate">LOADING...</div><div class="heavy-rule"></div>
-      <div class="weather-area"><div id="dubaiWeatherIcon"></div><div class="weather-temp" id="dubaiTemp">-- C / -- F</div><div class="weather-cond" id="dubaiCondition">WEATHER LOADING</div><div class="weather-range" id="dubaiRange">H -- / L --</div><div class="weather-extra" id="dubaiExtra">LOCAL WEATHER</div></div>
-    </div>
-  </div>
-  <div class="footer"><span>135F  |  WORLD CLOCK &amp; WEATHER</span><span>LANDSCAPE DASHBOARD  |  CLOCK 1 MIN  |  WEATHER 30 MIN</span></div>
-</div>
-<script type="text/javascript">
+<!DOCTYPE html>
+<!-- saved from url=(0050)file:///Users/eado1969163.com/Downloads/index.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>135F World Clock V9</title><style>
+html,body{margin:0;padding:0;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;overflow:hidden;width:100%;height:100%} #board{position:absolute;left:0;top:0;width:900px;height:540px;background:white;-webkit-transform-origin:0 0;transform-origin:0 0} table{border-collapse:collapse;table-layout:fixed;width:100%} td{text-align:center;vertical-align:middle;padding:0} .header{height:48px;border-bottom:5px solid #111} .brand{text-align:left;padding-left:8px;font-size:25px;font-weight:bold;letter-spacing:2px}.date{text-align:right;padding-right:8px;font-size:17px;font-weight:bold} .section{height:29px;background:#111;color:white;font-size:14px;font-weight:bold;letter-spacing:2px} .cities{margin-top:8px;width:100%;height:415px} .card{border:4px solid #111;vertical-align:top;width:20%} .city{height:38px;line-height:38px;background:#111;color:#fff;font-size:17px;font-weight:bold;white-space:nowrap} .time{font-size:51px;font-weight:bold;line-height:72px;background:#111;color:white;white-space:nowrap;margin:7px 5px 0} .day{font-size:13px;font-weight:bold;line-height:29px;border-bottom:4px solid #111;margin:0 5px} .weather-icon{width:72px;height:72px;display:inline-block} .icon{height:86px;padding-top:10px} .temp{font-size:23px;font-weight:bold;white-space:nowrap;line-height:35px} .cond{font-size:13px;font-weight:bold;line-height:21px} .range,.extra{font-size:12px;line-height:22px;font-weight:bold} .footer{height:27px;background:#111;color:white;font-size:12px;font-weight:bold;letter-spacing:1px;line-height:27px;margin-top:7px;text-align:center} .zone{font-size:11px;line-height:20px;font-weight:bold} 
+</style></head><body><div id="board" style="transform: matrix(1.59444, 0, 0, 1.59444, 38.5, -5.68434e-14);"><table class="header"><tbody><tr><td class="brand">135F™</td><td class="date" id="referenceDate">HONG KONG  /  THU DEC 31, 2026</td></tr></tbody></table><div class="section" style="text-align:center;line-height:29px">WORLD CLOCK &amp; WEATHER</div><table class="cities"><tbody><tr><td class="card"><div class="city">SEATTLE</div><div class="time" id="seattleTime">20:38</div><div class="day" id="seattleDate">WED DEC 30, 2026</div><div class="icon" id="seattleWeatherIcon"><svg class="weather-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h15a4.5 4.5 0 0 0 .3-9A7 7 0 0 0 6 8a5 5 0 0 0-2 10z"></path></svg></div><div class="temp" id="seattleTemp">6°C / 43°F</div><div class="cond" id="seattleCondition">CLOUDY</div><div class="range" id="seattleRange">HIGH 9 C  /  LOW 3 C</div><div class="extra" id="seattleExtra">HUMIDITY 79%</div><div class="zone">USA / PACIFIC</div></td><td class="card"><div class="city">HONG KONG</div><div class="time" id="hongkongTime">12:38</div><div class="day" id="hongkongDate">THU DEC 31, 2026</div><div class="icon" id="hongkongWeatherIcon"><svg class="weather-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h15a4.5 4.5 0 0 0 .3-9A7 7 0 0 0 6 4a5 5 0 0 0-2 10z M7 18l-1 4 M13 18l-1 4 M19 18l-1 4"></path></svg></div><div class="temp" id="hongkongTemp">23°C / 73°F</div><div class="cond" id="hongkongCondition">RAIN SHOWERS</div><div class="range" id="hongkongRange">HIGH 23 C  /  LOW 17 C</div><div class="extra" id="hongkongExtra">HUMIDITY 86%</div><div class="zone">HKT</div></td><td class="card"><div class="city">NEW YORK</div><div class="time" id="newyorkTime">23:38</div><div class="day" id="newyorkDate">WED DEC 30, 2026</div><div class="icon" id="newyorkWeatherIcon"><svg class="weather-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12z"></path></svg></div><div class="temp" id="newyorkTemp">0°C / 32°F</div><div class="cond" id="newyorkCondition">CLEAR</div><div class="range" id="newyorkRange">HIGH 7 C  /  LOW 0 C</div><div class="extra" id="newyorkExtra">LIVE LOCAL WEATHER</div><div class="zone">USA / EASTERN</div></td><td class="card"><div class="city">LONDON</div><div class="time" id="londonTime">04:38</div><div class="day" id="londonDate">THU DEC 31, 2026</div><div class="icon" id="londonWeatherIcon"><svg class="weather-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h15a4.5 4.5 0 0 0 .3-9A7 7 0 0 0 6 8a5 5 0 0 0-2 10z"></path></svg></div><div class="temp" id="londonTemp">4°C / 40°F</div><div class="cond" id="londonCondition">PARTLY CLOUDY</div><div class="range" id="londonRange">HIGH 7 C  /  LOW 4 C</div><div class="extra" id="londonExtra">LIVE LOCAL WEATHER</div><div class="zone">UNITED KINGDOM</div></td><td class="card"><div class="city">DUBAI</div><div class="time" id="dubaiTime">08:38</div><div class="day" id="dubaiDate">THU DEC 31, 2026</div><div class="icon" id="dubaiWeatherIcon"><svg class="weather-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 1.5v4 M12 18.5v4 M1.5 12h4 M18.5 12h4 M4.2 4.2l2.8 2.8 M17 17l2.8 2.8 M19.8 4.2L17 7 M7 17l-2.8 2.8"></path></svg></div><div class="temp" id="dubaiTemp">21°C / 69°F</div><div class="cond" id="dubaiCondition">CLEAR</div><div class="range" id="dubaiRange">HIGH 25 C  /  LOW 20 C</div><div class="extra" id="dubaiExtra">LIVE LOCAL WEATHER</div><div class="zone">UAE / GST</div></td></tr></tbody></table><div class="footer">RIGHT TEMP, RIGHT TIME &nbsp; | &nbsp; CLOCK 1 MIN &nbsp; | &nbsp; WEATHER 30 MIN</div></div><script type="text/javascript">(function(){function layout(){var b=document.getElementById('board'),w=document.documentElement.clientWidth||window.innerWidth,h=window.innerHeight||document.documentElement.clientHeight;var portrait=h>w,s=Math.min((portrait?h:w)/900,(portrait?w:h)/540);var t=portrait?'matrix(0,'+s+','+(-s)+',0,'+((w+540*s)/2)+','+((h-900*s)/2)+')':'matrix('+s+',0,0,'+s+','+((w-900*s)/2)+','+((h-540*s)/2)+')';b.style.webkitTransform=t;b.style.WebkitTransform=t;b.style.transform=t;}layout();window.onresize=layout;window.setTimeout(layout,500);}());</script><script type="text/javascript">
 (function () {
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
   function nthSunday(year, month, nth) { var first = new Date(Date.UTC(year, month, 1)); return 1 + ((7 - first.getUTCDay()) % 7) + (nth - 1) * 7; }
@@ -123,7 +19,7 @@ html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; back
     var d = new Date(utcMs + offsetFor(zone, utcMs) * 60000);
     var days = ["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"];
     var months = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
-    return { time:pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()), date:days[d.getUTCDay()] + " / " + months[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear() };
+    return { time:pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()), date:days[d.getUTCDay()].substring(0,3) + " " + months[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear() };
   }
   function put(id, value) { var el = document.getElementById(id); if (el) el.innerHTML = value; }
   function updateClock() {
@@ -145,9 +41,10 @@ html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; back
     if (code === 45 || code === 48) return "FOG"; if (code >= 51 && code <= 57) return "DRIZZLE"; if (code >= 61 && code <= 67) return "RAIN";
     if (code >= 71 && code <= 77) return "SNOW"; if (code >= 80 && code <= 82) return "RAIN SHOWERS"; if (code >= 85 && code <= 86) return "SNOW SHOWERS"; if (code >= 95) return "THUNDERSTORM"; return "WEATHER";
   }
-  function weatherMark(code) {
+  function weatherMark(code, day) {
     var drawing;
-    if (code === 0 || code === 1) drawing = '<circle cx="12" cy="12" r="4"/><path d="M12 1.5v4 M12 18.5v4 M1.5 12h4 M18.5 12h4 M4.2 4.2l2.8 2.8 M17 17l2.8 2.8 M19.8 4.2L17 7 M7 17l-2.8 2.8"/>';
+    if ((code === 0 || code === 1) && day === 0) drawing = '<path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12z"/>';
+    else if (code === 0 || code === 1) drawing = '<circle cx="12" cy="12" r="4"/><path d="M12 1.5v4 M12 18.5v4 M1.5 12h4 M18.5 12h4 M4.2 4.2l2.8 2.8 M17 17l2.8 2.8 M19.8 4.2L17 7 M7 17l-2.8 2.8"/>';
     else if (code === 2 || code === 3) drawing = '<path d="M4 18h15a4.5 4.5 0 0 0 .3-9A7 7 0 0 0 6 8a5 5 0 0 0-2 10z"/>';
     else if (code === 45 || code === 48) drawing = '<path d="M4 13h15a4.5 4.5 0 0 0 .3-9A7 7 0 0 0 6 3a5 5 0 0 0-2 10z M2 18h20 M5 22h14"/>';
     else if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) drawing = '<path d="M4 14h15a4.5 4.5 0 0 0 .3-9A7 7 0 0 0 6 4a5 5 0 0 0-2 10z M7 18l-1 4 M13 18l-1 4 M19 18l-1 4"/>';
@@ -159,15 +56,15 @@ html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; back
   function toF(c) { return Math.round(c * 9 / 5 + 32); }
   function unavailable(city) { put(city.key + "WeatherIcon", "<div class='weather-extra'>NO DATA</div>"); put(city.key + "Temp", "-- C / -- F"); put(city.key + "Condition", "WEATHER UNAVAILABLE"); put(city.key + "Range", "CHECK WI-FI"); put(city.key + "Extra", "RELOAD LATER"); }
   function loadWeather(city) {
-    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + city.lat + "&longitude=" + city.lon + "&current=temperature_2m,relative_humidity_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto";
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + city.lat + "&longitude=" + city.lon + "&current=temperature_2m,relative_humidity_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto";
     var xhr = new XMLHttpRequest(); xhr.open("GET", url, true);
     xhr.onreadystatechange = function () {
       if (xhr.readyState === 4) {
         if (xhr.status >= 200 && xhr.status < 300) {
           try {
             var data = JSON.parse(xhr.responseText), temp = Math.round(data.current.temperature_2m), high = Math.round(data.daily.temperature_2m_max[0]), low = Math.round(data.daily.temperature_2m_min[0]);
-            put(city.key + "WeatherIcon", weatherMark(data.current.weather_code));
-            put(city.key + "Temp", temp + " C  /  " + toF(temp) + " F");
+            put(city.key + "WeatherIcon", weatherMark(data.current.weather_code, data.current.is_day));
+            put(city.key + "Temp", temp + "&deg;C / " + toF(data.current.temperature_2m) + "&deg;F");
             put(city.key + "Condition", weatherText(data.current.weather_code));
             put(city.key + "Range", "HIGH " + high + " C  /  LOW " + low + " C");
             put(city.key + "Extra", city.key === "seattle" || city.key === "hongkong" ? "HUMIDITY " + data.current.relative_humidity_2m + "%" : "LIVE LOCAL WEATHER");
@@ -183,5 +80,4 @@ html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; back
   window.setInterval(updateWeather, 1800000);
 }());
 </script>
-</body>
-</html>
+</body></html>
